@@ -1,0 +1,435 @@
+:root {
+  /* Dynamic App Theme Variables - Deeper, richer tones */
+  --bg-dark-base: #09090b;
+  --bg-gradient-dark: radial-gradient(circle at top right, #1a1a24 0%, #09090b 100%);
+  
+  --card-bg: rgba(24, 24, 27, 0.4);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-border-hover: rgba(255, 255, 255, 0.15);
+  
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  
+  /* Status Colors */
+  --status-green: #22c55e;
+  --status-green-glow: rgba(34, 197, 94, 0.15);
+  --status-yellow: #eab308;
+  --status-yellow-glow: rgba(234, 179, 8, 0.15);
+  --status-red: #ef4444;
+  --status-red-glow: rgba(239, 68, 68, 0.15);
+  
+  /* Specific Metric Chart Colors - Neons */
+  --chart-ph: #38bdf8;
+  --chart-turb: #fcd34d;
+  --chart-temp: #f43f5e;
+  --chart-cond: #c084fc;
+  --chart-do: #2dd4bf;
+  --chart-orp: #fbbf24;
+
+  /* Typography */
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  
+  /* Shared Base Tokens */
+  --grid-line: rgba(255, 255, 255, 0.05);
+  --tooltip-bg: rgba(9, 9, 11, 0.95);
+  --title-gradient: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+  --badge-bg: rgba(24, 24, 27, 0.6);
+  --badge-border: transparent;
+  --prediction-zone-bg: rgba(255, 255, 255, 0.05);
+  --prediction-zone-border: rgba(255, 255, 255, 0.1);
+}
+
+.light-mode {
+  --bg-dark-base: #f8fafc;
+  --bg-gradient-dark: radial-gradient(circle at top right, #ffffff 0%, #f1f5f9 100%);
+  
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(0, 0, 0, 0.06);
+  --card-border-hover: rgba(0, 0, 0, 0.12);
+  
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  
+  /* Slightly darken status colors for better contrast on white */
+  --status-green: #16a34a;
+  --status-green-glow: rgba(22, 163, 74, 0.2);
+  --status-yellow: #d97706;
+  --status-yellow-glow: rgba(217, 119, 6, 0.2);
+  --status-red: #dc2626;
+  --status-red-glow: rgba(220, 38, 38, 0.2);
+  
+  --chart-ph: #0284c7;
+  --chart-turb: #d97706;
+  --chart-temp: #e11d48;
+  --chart-cond: #9333ea;
+  --chart-do: #0d9488;
+  --chart-orp: #ca8a04;
+
+  --grid-line: rgba(0, 0, 0, 0.05);
+  --tooltip-bg: rgba(255, 255, 255, 0.95);
+  --title-gradient: linear-gradient(135deg, #0f172a 0%, #475569 100%);
+  --badge-bg: rgba(255, 255, 255, 0.8);
+  --badge-border: rgba(0, 0, 0, 0.05);
+  --prediction-zone-bg: rgba(0, 0, 0, 0.04);
+  --prediction-zone-border: rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-dark-base);
+  background-image: var(--bg-gradient-dark);
+  color: var(--text-primary);
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+  padding: 1.5rem 2.5rem;
+  height: 100vh;
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  flex-shrink: 0;
+}
+
+.header-title h1 {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.25rem;
+  background: var(--title-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-title p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* Advanced Glass Card */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--card-border);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.05), 
+    0 2px 4px -2px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: 
+    0 15px 25px -5px rgba(0, 0, 0, 0.1), 
+    0 8px 10px -6px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Main Status Badge */
+.main-status-badge {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--badge-border);
+  gap: 1rem;
+  box-shadow: 0 0 40px var(--status-glow);
+  background: var(--badge-bg);
+  backdrop-filter: blur(12px);
+}
+
+.main-status-badge.status-Green {
+  border-color: rgba(34, 197, 94, 0.3);
+  color: var(--status-green);
+  --status-glow: var(--status-green-glow);
+}
+
+.main-status-badge.status-Yellow {
+  border-color: rgba(234, 179, 8, 0.3);
+  color: var(--status-yellow);
+  --status-glow: var(--status-yellow-glow);
+}
+
+.main-status-badge.status-Red {
+  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--status-red);
+  --status-glow: var(--status-red-glow);
+}
+
+.status-badge-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.status-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Metrics Grid / Cards */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Add a subtle highlight gradient to individual metric cards */
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--metric-color, transparent);
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.metric-card:hover::before {
+  opacity: 1;
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.metric-icon {
+  opacity: 0.7;
+}
+
+.metric-value-container {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+}
+
+.metric-unit {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Chart Container */
+.chart-container {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-header {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.chart-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.prediction-zone {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--prediction-zone-bg);
+  border: 1px solid var(--prediction-zone-border);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Custom Tooltip */
+.custom-tooltip {
+  background: var(--tooltip-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+  min-width: 200px;
+}
+
+.tooltip-time {
+  font-family: var(--font-display);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--card-border);
+  letter-spacing: 0.02em;
+}
+
+.tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 1200px) {
+  .dashboard-container {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .header-title h1 {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  body, .dashboard-container {
+    height: auto;
+    overflow: auto;
+    min-height: 100vh;
+  }
+  
+  .dashboard-container {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .main-status-badge {
+    justify-content: center;
+  }
+
+  .header-title {
+    text-align: center;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chart-container {
+    min-height: 400px;
+  }
+  
+  .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .chart-legend {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chart-container {
+    min-height: 300px;
+  }
+}
