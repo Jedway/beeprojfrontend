@@ -1,6 +1,6 @@
 import { useMemo, useState, useEffect } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine, LineChart, Line } from 'recharts';
-import { Activity, Thermometer, Droplet, Zap, Target, Wind, AlertTriangle, CheckCircle2, Sun, Moon } from 'lucide-react';
+import { Activity, Thermometer, Droplet, Zap, Target, Wind, AlertTriangle, CheckCircle2, Sun, Moon, Palette } from 'lucide-react';
 import { generateMockData, type DataPoint } from '../utils/mockData';
 import '../index.css';
 
@@ -84,15 +84,28 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 };
 
 export default function Dashboard() {
-  const [isLightMode, setIsLightMode] = useState(false);
+  type Theme = 'dark' | 'light' | 'gruvbox';
+  const [theme, setTheme] = useState<Theme>('dark');
 
   useEffect(() => {
-    if (isLightMode) {
+    // Clear all theme classes
+    document.body.classList.remove('light-mode', 'gruvbox-mode');
+    
+    // Add specific theme class if not default dark
+    if (theme === 'light') {
       document.body.classList.add('light-mode');
-    } else {
-      document.body.classList.remove('light-mode');
+    } else if (theme === 'gruvbox') {
+      document.body.classList.add('gruvbox-mode');
     }
-  }, [isLightMode]);
+  }, [theme]);
+
+  const cycleTheme = () => {
+    setTheme(prev => {
+      if (prev === 'dark') return 'light';
+      if (prev === 'light') return 'gruvbox';
+      return 'dark';
+    });
+  };
 
   const currentData = useMemo(() => data.historical[data.historical.length - 1], []);
   
@@ -109,7 +122,7 @@ export default function Dashboard() {
         </div>
         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
           <button 
-            onClick={() => setIsLightMode(!isLightMode)}
+            onClick={cycleTheme}
             style={{
               background: 'var(--card-bg)',
               border: '1px solid var(--card-border)',
@@ -125,9 +138,11 @@ export default function Dashboard() {
               boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
               transition: 'all 0.2s ease'
             }}
-            title="Toggle Theme"
+            title={`Current theme: ${theme} (Click to change)`}
           >
-            {isLightMode ? <Moon size={20} /> : <Sun size={20} />}
+            {theme === 'dark' && <Moon size={20} />}
+            {theme === 'light' && <Sun size={20} />}
+            {theme === 'gruvbox' && <Palette size={20} />}
           </button>
           <StatusBadge score={currentData.qualityScore} status={currentData.status} />
         </div>
